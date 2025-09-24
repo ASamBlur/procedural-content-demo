@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://cpgw62uvau5lk"]
+
+[ext_resource type="Script" uid="uid://d0ww86yfchtrv" path="res://0-introduction/rng/randomness.gd" id="1_8onvj"]
+[ext_resource type="Shader" uid="uid://cv3kisdocd8t2" path="res://0-introduction/rng/white_noise.gdshader" id="2_wcsci"]
+[ext_resource type="Script" uid="uid://bpspuv0m0mkg2" path="res://0-introduction/rng/1d_rng_graph.gd" id="3_wcsci"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fd8uv"]
+shader = ExtResource("2_wcsci")
+shader_parameter/seed = 0
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_iiby1"]
+
+[node name="Randomness" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8onvj")
+play_noise = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WhiteNoise" type="ColorRect" parent="HBoxContainer"]
+material = SubResource("ShaderMaterial_fd8uv")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="1DRngGraph" type="ColorRect" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.929715, 0.929715, 0.929715, 1)
+script = ExtResource("3_wcsci")
+x_scale = 5
+process_updates = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamGenerator_iiby1")
+volume_db = -30.0

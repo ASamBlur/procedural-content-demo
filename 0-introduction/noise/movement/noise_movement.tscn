@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://6aiaw53s7m85"]
+
+[ext_resource type="Script" uid="uid://d3ckclr334vg" path="res://0-introduction/noise/movement/noise_movement.gd" id="1_jl6f1"]
+[ext_resource type="Texture2D" uid="uid://bka0ymy21qi7w" path="res://icon.svg" id="2_37kju"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p8ppl"]
+noise_type = 3
+seed = 1
+
+[node name="NoiseMovement" type="Node2D"]
+script = ExtResource("1_jl6f1")
+noise = SubResource("FastNoiseLite_p8ppl")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(82, 305)
+texture = ExtResource("2_37kju")
+
+[node name="Icon2" type="Sprite2D" parent="."]
+position = Vector2(220, 305)
+texture = ExtResource("2_37kju")
+
+[node name="Icon3" type="Sprite2D" parent="."]
+position = Vector2(362, 305)
+texture = ExtResource("2_37kju")
+
+[node name="Icon4" type="Sprite2D" parent="."]
+position = Vector2(501, 305)
+texture = ExtResource("2_37kju")
+
+[node name="Icon5" type="Sprite2D" parent="."]
+position = Vector2(644, 307)
+texture = ExtResource("2_37kju")
+
+[node name="Icon6" type="Sprite2D" parent="."]
+position = Vector2(782, 307)
+texture = ExtResource("2_37kju")
+
+[node name="Icon7" type="Sprite2D" parent="."]
+position = Vector2(924, 307)
+texture = ExtResource("2_37kju")
+
+[node name="Icon8" type="Sprite2D" parent="."]
+position = Vector2(1063, 307)
+texture = ExtResource("2_37kju")

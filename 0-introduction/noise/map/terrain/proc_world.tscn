@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://curqxf023kh3p"]
+
+[ext_resource type="Script" uid="uid://bu6stowqj1evc" path="res://0-introduction/noise/map/terrain/proc_world.gd" id="1_0f4k5"]
+[ext_resource type="Texture2D" uid="uid://8xcmjbyq50c2" path="res://0-introduction/noise/map/terrain/pcg_tiles.png" id="1_b70ua"]
+[ext_resource type="Texture2D" uid="uid://bka0ymy21qi7w" path="res://icon.svg" id="3_ec333"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0f4k5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0f4k5"]
+texture = ExtResource("1_b70ua")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ec333"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_0f4k5")
+
+[node name="ProcWorld" type="Node2D"]
+script = ExtResource("1_0f4k5")
+water_level = 0.05
+sand_level = 0.12
+grass_level = 0.22
+dirt_level = 0.35
+terrain_mode = 1
+terrain_chunk_size = 16
+noise = SubResource("FastNoiseLite_0f4k5")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_ec333")
+
+[node name="Player" type="Sprite2D" parent="."]
+texture = ExtResource("3_ec333")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1.2, 1.2)

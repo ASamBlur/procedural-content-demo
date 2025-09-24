@@ -1,0 +1,107 @@
+[gd_scene load_steps=22 format=3 uid="uid://0hry8tpk7c85"]
+
+[ext_resource type="Shader" uid="uid://dt672ahs5kejv" path="res://0-introduction/noise/effects/fire.gdshader" id="1_sbbjv"]
+[ext_resource type="Shader" uid="uid://dam5n0bsfw25o" path="res://0-introduction/noise/effects/water.gdshader" id="2_sh8xj"]
+[ext_resource type="Shader" uid="uid://bede4kaa5n081" path="res://0-introduction/noise/effects/dissolve.gdshader" id="3_mj3mg"]
+[ext_resource type="Texture2D" uid="uid://bka0ymy21qi7w" path="res://icon.svg" id="4_tam7o"]
+
+[sub_resource type="Gradient" id="Gradient_aacts"]
+offsets = PackedFloat32Array(0.122951, 0.163934, 0.270492, 0.631148, 0.934426)
+colors = PackedColorArray(0, 0, 0, 0, 0.98, 0, 0, 0, 0.89114, 0.303692, 0.245751, 1, 0.888447, 0.820843, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mj3mg"]
+gradient = SubResource("Gradient_aacts")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nqw2r"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lx7d8"]
+seamless = true
+seamless_blend_skirt = 1.0
+noise = SubResource("FastNoiseLite_nqw2r")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a87ho"]
+seed = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eopre"]
+seamless = true
+seamless_blend_skirt = 1.0
+noise = SubResource("FastNoiseLite_a87ho")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7klu8"]
+shader = ExtResource("1_sbbjv")
+shader_parameter/disabled = false
+shader_parameter/scroll_speed1 = Vector2(0, 0.2)
+shader_parameter/scroll_speed2 = Vector2(0, 0.5)
+shader_parameter/fire_base = 0.2
+shader_parameter/color_gradient = SubResource("GradientTexture1D_mj3mg")
+shader_parameter/noise1 = SubResource("NoiseTexture2D_lx7d8")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_eopre")
+
+[sub_resource type="Gradient" id="Gradient_1rixv"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.336066, 0.606557, 0.737705)
+colors = PackedColorArray(0.202281, 0.405063, 0.71879, 1, 0.387005, 0.52758, 0.808883, 1, 0.613187, 0.84475, 0.946248, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cpaa3"]
+gradient = SubResource("Gradient_1rixv")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_eopre"]
+noise_type = 2
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a87ho"]
+seamless = true
+seamless_blend_skirt = 1.0
+noise = SubResource("FastNoiseLite_eopre")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sbbjv"]
+noise_type = 2
+seed = 1
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sh8xj"]
+seamless = true
+seamless_blend_skirt = 1.0
+noise = SubResource("FastNoiseLite_sbbjv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mj3mg"]
+shader = ExtResource("2_sh8xj")
+shader_parameter/disabled = false
+shader_parameter/scroll_speed1 = Vector2(0.2, 0.15)
+shader_parameter/scroll_speed2 = Vector2(-0.15, -0.1)
+shader_parameter/color_gradient = SubResource("GradientTexture1D_cpaa3")
+shader_parameter/noise1 = SubResource("NoiseTexture2D_a87ho")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_sh8xj")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tyira"]
+frequency = 0.005
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7klu8"]
+noise = SubResource("FastNoiseLite_tyira")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1rixv"]
+shader = ExtResource("3_mj3mg")
+shader_parameter/disabled = false
+shader_parameter/edge_color = Color(0.822768, 0.265284, 0.203323, 1)
+shader_parameter/edge_thickness = 0.15
+shader_parameter/noise = SubResource("NoiseTexture2D_7klu8")
+
+[node name="NoiseEffects" type="Node2D"]
+
+[node name="Fire" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_7klu8")
+position = Vector2(293, 305)
+scale = Vector2(4, 4)
+texture = ExtResource("4_tam7o")
+
+[node name="Water" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_mj3mg")
+position = Vector2(834, 305)
+scale = Vector2(4, 4)
+texture = ExtResource("4_tam7o")
+region_rect = Rect2(0, 0, 100, 100)
+
+[node name="Dissolve" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_1rixv")
+position = Vector2(280, 101)
+texture = ExtResource("4_tam7o")

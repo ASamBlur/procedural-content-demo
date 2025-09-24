@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://lmprwlwtmvkv"]
+
+[ext_resource type="Script" uid="uid://bs6eg5r51oau1" path="res://0-introduction/noise/smooth_randomness.gd" id="1_f4dyl"]
+[ext_resource type="Script" uid="uid://dbf5tlcrhowo0" path="res://0-introduction/noise/1d_noise_graph.gd" id="3_f4dyl"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m8x3v"]
+noise_type = 3
+fractal_octaves = 1
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rpgne"]
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_f4dyl"]
+noise = SubResource("FastNoiseLite_rpgne")
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_iiby1"]
+
+[node name="SmoothRandomness" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f4dyl")
+noise = SubResource("FastNoiseLite_m8x3v")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SmoothNoise" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("NoiseTexture2D_f4dyl")
+
+[node name="NoiseGraph1D" type="ColorRect" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.929715, 0.929715, 0.929715, 1)
+script = ExtResource("3_f4dyl")
+process_updates = true
+scale_y = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamGenerator_iiby1")
+volume_db = -5.0

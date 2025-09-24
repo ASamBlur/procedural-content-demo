@@ -1,0 +1,93 @@
+[gd_scene load_steps=2 format=3 uid="uid://blw8s7mysock3"]
+
+[ext_resource type="Script" uid="uid://cqmivukf1h0bq" path="res://0-introduction/rng/rng.gd" id="1_rsfke"]
+
+[node name="Dice" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Rng" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_rsfke")
+sides = 100
+
+[node name="Seed" type="SpinBox" parent="Rng"]
+layout_mode = 2
+size_flags_vertical = 4
+rounded = true
+allow_greater = true
+allow_lesser = true
+prefix = "seed:"
+
+[node name="Value" type="Label" parent="Rng"]
+custom_minimum_size = Vector2(55, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Rng"]
+autostart = true
+
+[node name="Rng2" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_rsfke")
+sides = 100
+
+[node name="Seed" type="SpinBox" parent="Rng2"]
+layout_mode = 2
+size_flags_vertical = 4
+rounded = true
+allow_greater = true
+allow_lesser = true
+prefix = "seed:"
+
+[node name="Value" type="Label" parent="Rng2"]
+custom_minimum_size = Vector2(55, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Rng2"]
+autostart = true
+
+[node name="Rng3" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_rsfke")
+sides = 100
+
+[node name="Seed" type="SpinBox" parent="Rng3"]
+layout_mode = 2
+size_flags_vertical = 4
+value = 1.0
+rounded = true
+allow_greater = true
+allow_lesser = true
+prefix = "seed:"
+
+[node name="Value" type="Label" parent="Rng3"]
+custom_minimum_size = Vector2(55, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Rng3"]
+autostart = true

@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://dkw7d72xcbv23"]
+
+[sub_resource type="Gradient" id="Gradient_j60jo"]
+offsets = PackedFloat32Array(0.0649351, 0.344156, 0.428571, 0.506494, 0.753247, 0.883117, 0.974026)
+colors = PackedColorArray(0.0933814, 0.218893, 0.512229, 1, 0.278897, 0.405887, 0.63335, 1, 0.770297, 0.714327, 0.610929, 1, 0.435286, 0.670446, 0.427782, 1, 0.49004, 0.394674, 0.2634, 1, 0.495635, 0.48437, 0.46717, 1, 0.860369, 0.860369, 0.860369, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j60jo"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ae818"]
+color_ramp = SubResource("Gradient_j60jo")
+noise = SubResource("FastNoiseLite_j60jo")
+
+[sub_resource type="Gradient" id="Gradient_2nb28"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.136364, 0.25974, 0.428571, 0.590909, 0.733766, 0.883117, 0.974026)
+colors = PackedColorArray(0.397411, 0.676619, 0.608215, 1, 0.433907, 0.603487, 0.95557, 1, 0.507254, 0.388425, 0.684034, 1, 0.777445, 0.728304, 0.430178, 1, 0.62456, 0.309434, 0.202463, 1, 0.435286, 0.670446, 0.427782, 1, 0.822282, 0.580288, 0.802041, 1, 0.860369, 0.860369, 0.860369, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n0oqw"]
+noise_type = 2
+seed = 40
+fractal_octaves = 3
+cellular_return_type = 0
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vhgkt"]
+color_ramp = SubResource("Gradient_2nb28")
+noise = SubResource("FastNoiseLite_n0oqw")
+
+[sub_resource type="Gradient" id="Gradient_n0oqw"]
+offsets = PackedFloat32Array(0.272727, 0.480519, 0.62987, 0.772727, 1)
+colors = PackedColorArray(0.154127, 0.313136, 0.66863, 1, 0.733284, 0.751728, 0.578639, 1, 0.411643, 0.643492, 0.357107, 1, 0.548763, 0.445599, 0.26367, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vhgkt"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k85ch"]
+color_ramp = SubResource("Gradient_n0oqw")
+noise = SubResource("FastNoiseLite_vhgkt")
+
+[node name="ProcTexture" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_ae818")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_vhgkt")
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_k85ch")

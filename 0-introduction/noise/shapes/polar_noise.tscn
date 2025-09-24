@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3j2qdfka0mlv"]
+
+[ext_resource type="Script" uid="uid://bicoqooc23bg0" path="res://0-introduction/noise/shapes/polar_noise.gd" id="1_d4gi7"]
+
+[node name="PolarShapes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PolarNoise" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 120.0
+offset_right = 251.0
+offset_bottom = 240.0
+scale = Vector2(2, 2)
+script = ExtResource("1_d4gi7")
+noise_detail = 10.0
+
+[node name="PolarNoise2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 425.0
+offset_top = 121.0
+offset_right = 545.0
+offset_bottom = 241.0
+scale = Vector2(2, 2)
+script = ExtResource("1_d4gi7")
+
+[node name="PolarNoise3" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 722.0
+offset_top = 123.0
+offset_right = 842.0
+offset_bottom = 243.0
+scale = Vector2(2, 2)
+script = ExtResource("1_d4gi7")
+noise_detail = 100.0
+
+[node name="PolarNoise4" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 425.0
+offset_top = 388.0
+offset_right = 545.0
+offset_bottom = 508.0
+scale = Vector2(2, 2)
+script = ExtResource("1_d4gi7")
+animate = true

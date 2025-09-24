@@ -1,0 +1,73 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3xsljrhk5pgm"]
+
+[ext_resource type="Script" uid="uid://yaskm60kb7p1" path="res://0-introduction/color_scheme_generator/color_scheme_generator.gd" id="1_n7jm8"]
+
+[node name="ColorSchemeGenerator" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n7jm8")
+
+[node name="HueSlider" type="HSlider" parent="."]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_right = 180.0
+offset_bottom = 16.0
+grow_horizontal = 2
+max_value = 1.0
+step = 0.01
+
+[node name="SchemeOptionButton" type="OptionButton" parent="."]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 20.0
+
+[node name="GenerateButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.5
+offset_top = 36.0
+offset_right = 72.5
+offset_bottom = 67.0
+grow_horizontal = 2
+text = "Generate Scheme"
+
+[node name="Colors" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Colors"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect2" type="ColorRect" parent="Colors"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect3" type="ColorRect" parent="Colors"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect4" type="ColorRect" parent="Colors"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="value_changed" from="HueSlider" to="." method="_on_hue_slider_value_changed"]
+[connection signal="item_selected" from="SchemeOptionButton" to="." method="_update_scheme"]
+[connection signal="pressed" from="GenerateButton" to="." method="_on_generate_button_pressed"]
